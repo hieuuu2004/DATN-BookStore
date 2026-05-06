@@ -1,0 +1,14 @@
+# Sử dụng Node.js
+FROM node:18-slim
+WORKDIR /app
+
+# Chỉ copy package.json trước để tận dụng cache của Docker
+COPY package*.json ./
+RUN npm install
+
+# Copy toàn bộ code
+COPY . .
+
+# Chạy bằng lệnh start của React
+EXPOSE 3000
+CMD ["npm", "start"]
